@@ -53,7 +53,7 @@ All state lives in `./workflow/` files. Pipeline resumes from where it left off 
 **Step 1.** Clone the repo:
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/pipeline ~/.claude/plugins/marketplaces/pipeline
+git clone https://github.com/WooYeaheh/pipeline.git ~/.claude/plugins/marketplaces/pipeline
 ```
 
 **Step 2.** Add to `~/.claude/settings.json`:
