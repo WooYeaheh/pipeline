@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "pipeline",
+  "description": "Multi-agent TDD dev pipeline for Claude Code.",
+  "owner": {
+    "name": "donghoonkang"
+  },
+  "plugins": [
+    {
+      "name": "pipeline",
+      "description": "Planner/Reviewer/Critic → HitL → TestMaker → Executor/Reviewer loop. Run with /pipeline <feature>.",
+      "source": "./pipeline",
+      "category": "productivity"
+    }
+  ]
+}

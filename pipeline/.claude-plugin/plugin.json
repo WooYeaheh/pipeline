@@ -1,0 +1,35 @@
+{
+  "name": "pipeline",
+  "description": "Multi-agent TDD dev pipeline — Planner/Reviewer/Critic debate → Human-in-the-loop → TestMaker → Executor/Reviewer loop with auto-retry on test failure.",
+  "author": {
+    "name": "donghoonkang",
+    "url": "https://github.com/donghoonkang"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/01-prompt-submit.js\"",
+            "timeout": 10,
+            "statusMessage": "Pipeline: saving feature request..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/post-executor-testrun.js\"",
+            "timeout": 10,
+            "statusMessage": "Pipeline: checking for test trigger..."
+          }
+        ]
+      }
+    ]
+  }
+}
